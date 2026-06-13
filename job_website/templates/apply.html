@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Apply for {{ job.title }} - JobBoard{% endblock %}
+
+{% block content %}
+<div class="container form-page">
+    <div class="form-container">
+        <h1>Apply for {{ job.title }}</h1>
+        <p class="form-subtitle">{{ job.company }} • {{ job.location }}</p>
+        
+        <form method="POST" enctype="multipart/form-data" class="job-form">
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" value="{{ current_user.name }}" disabled>
+            </div>
+            
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" value="{{ current_user.email }}" disabled>
+            </div>
+            
+            <div class="form-group">
+                <label>Cover Letter</label>
+                <textarea name="cover_letter" rows="6" placeholder="Tell us why you're a great fit for this role... (optional)"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Resume (PDF, DOC, DOCX - max 5MB)</label>
+                <input type="file" name="resume" accept=".pdf,.doc,.docx">
+                <small>Optional but recommended</small>
+            </div>
+            
+            <div class="form-actions">
+                <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn-outline">Cancel</a>
+                <button type="submit" class="btn-primary">Submit Application</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

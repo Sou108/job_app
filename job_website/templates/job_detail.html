@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}{{ job.title }} at {{ job.company }} - JobBoard{% endblock %}
+
+{% block content %}
+<div class="container job-detail-page">
+    <div class="job-detail">
+        <div class="job-header">
+            <div>
+                <h1>{{ job.title }}</h1>
+                <div class="job-meta-large">
+                    <span class="company">{{ job.company }}</span>
+                    <span class="dot">•</span>
+                    <span>{{ job.location }}</span>
+                    <span class="dot">•</span>
+                    <span>{{ job.job_type }}</span>
+                </div>
+                <div class="job-tags">
+                    {% if job.salary %}<span class="tag salary">{{ job.salary }}</span>{% endif %}
+                    <span class="tag">Posted {{ job.created_at.strftime('%B %d') }}</span>
+                </div>
+            </div>
+            
+            <div class="job-apply-box">
+                {% if current_user.is_authenticated and current_user.role == 'candidate' %}
+                    {% if has_applied %}
+                        <button class="btn-primary" disabled>✓ Applied</button>
+                        <p class="apply-note">You applied on {{ current_user.applications|selectattr('job_id', 'equalto', job.id)|first|attr('applied_at')|string }}</p>
+                    {% else %}
+                        <a href="{{ url_for('apply_job', job_id=job.id) }}" class="btn-primary btn-large">Apply Now</a>
+                    {% endif %}
+                {% elif not current_user.is_authenticated %}
+                    <a href="{{ url_for('login', next=request.path) }}" class="btn-primary btn-large">Sign in to Apply</a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="job-content">
+            <section>
+                <h2>About the role</h2>
+                <div class="job-description">
+                    {{ job.description|replace('\n', '<br>')|safe }}
+                </div>
+            </section>
+            
+            {% if job.requirements %}
+            <section>
+                <h2>Requirements</h2>
+                <div class="job-description">
+                    {{ job.requirements|replace('\n', '<br>')|safe }}
+                </div>
+            </section>
+            {% endif %}
+            
+            <section>
+                <h2>About {{ job.company }}</h2>
+                <p>Join our team and help build the future. We offer competitive compensation, great benefits, and a collaborative work environment.</p>
+            </section>
+        </div>
+    </div>
+    
+    <div class="similar-jobs">
+        <h3>More jobs at {{ job.company }}</h3>
+        <p><a href="{{ url_for('index', q=job.company) }}">View all →</a></p>
+    </div>
+</div>
+{% endblock %}

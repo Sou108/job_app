@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}JobBoard - Find Your Dream Job{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav">
+                <a href="{{ url_for('index') }}" class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="#2557E6"/>
+                        <path d="M9 13h14v2H9v-2zm0 4h10v2H9v-2z" fill="white"/>
+                    </svg>
+                    <span>JobBoard</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="{{ url_for('index') }}">Find Jobs</a>
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.role == 'employer' %}
+                            <a href="{{ url_for('post_job') }}">Post Job</a>
+                        {% endif %}
+                        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                        <div class="user-menu">
+                            <span>{{ current_user.name }}</span>
+                            <a href="{{ url_for('logout') }}" class="btn-text">Logout</a>
+                        </div>
+                    {% else %}
+                        <a href="{{ url_for('login') }}">Sign In</a>
+                        <a href="{{ url_for('register') }}" class="btn-primary">Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="container">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 JobBoard. Built with Flask. Demo accounts: employer@demo.com / candidate@demo.com (password: demo123)</p>
+        </div>
+    </footer>
+</body>
+</html>

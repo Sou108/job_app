@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Applications for {{ job.title }} - JobBoard{% endblock %}
+
+{% block content %}
+<div class="container dashboard">
+    <div class="dashboard-header">
+        <div>
+            <h1>Applications</h1>
+            <p>{{ job.title }} • {{ applications|length }} applicants</p>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="btn-outline">← Back to Dashboard</a>
+    </div>
+    
+    <div class="dashboard-section">
+        {% if applications %}
+        <div class="applications-list">
+            {% for app in applications %}
+            <div class="application-detail-card">
+                <div class="app-header">
+                    <div>
+                        <h3>{{ app.candidate.name }}</h3>
+                        <p class="app-email">{{ app.candidate.email }}</p>
+                        <p class="app-date">Applied {{ app.applied_at.strftime('%B %d, %Y at %I:%M %p') }}</p>
+                    </div>
+                    <div class="app-actions">
+                        <form method="POST" action="{{ url_for('update_application_status', app_id=app.id) }}">
+                            <select name="status" onchange="this.form.submit()" class="status-select status-{{ app.status }}">
+                                <option value="pending" {% if app.status == 'pending' %}selected{% endif %}>Pending</option>
+                                <option value="reviewed" {% if app.status == 'reviewed' %}selected{% endif %}>Reviewed</option>
+                                <option value="accepted" {% if app.status == 'accepted' %}selected{% endif %}>Accepted</option>
+                                <option value="rejected" {% if app.status == 'rejected' %}selected{% endif %}>Rejected</option>
+                            </select>
+                        </form>
+                    </div>
+                </div>
+                
+                {% if app.cover_letter %}
+                <div class="app-section">
+                    <h4>Cover Letter</h4>
+                    <p>{{ app.cover_letter }}</p>
+                </div>
+                {% endif %}
+                
+                {% if app.resume_filename %}
+                <div class="app-section">
+                    <h4>Resume</h4>
+                    <a href="{{ url_for('uploaded_file', filename=app.resume_filename) }}" target="_blank" class="btn-outline btn-small">Download Resume</a>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3>No applications yet</h3>
+            <p>Applications will appear here when candidates apply</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

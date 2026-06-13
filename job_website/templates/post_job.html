@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}{% if edit_mode %}Edit Job{% else %}Post a Job{% endif %} - JobBoard{% endblock %}
+
+{% block content %}
+<div class="container form-page">
+    <div class="form-container">
+        <h1>{% if edit_mode %}Edit Job{% else %}Post a New Job{% endif %}</h1>
+        <p class="form-subtitle">Reach qualified candidates</p>
+        
+        <form method="POST" class="job-form">
+            <div class="form-group">
+                <label>Job Title *</label>
+                <input type="text" name="title" required placeholder="e.g. Senior Frontend Developer" value="{{ job.title if job else '' }}">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Location *</label>
+                    <input type="text" name="location" required placeholder="San Francisco, CA or Remote" value="{{ job.location if job else '' }}">
+                </div>
+                <div class="form-group">
+                    <label>Job Type *</label>
+                    <select name="job_type" required>
+                        <option value="Full-time" {% if job and job.job_type == 'Full-time' %}selected{% endif %}>Full-time</option>
+                        <option value="Part-time" {% if job and job.job_type == 'Part-time' %}selected{% endif %}>Part-time</option>
+                        <option value="Contract" {% if job and job.job_type == 'Contract' %}selected{% endif %}>Contract</option>
+                        <option value="Remote" {% if job and job.job_type == 'Remote' %}selected{% endif %}>Remote</option>
+                        <option value="Internship" {% if job and job.job_type == 'Internship' %}selected{% endif %}>Internship</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Salary Range</label>
+                <input type="text" name="salary" placeholder="e.g. $100k - $140k or $50/hr" value="{{ job.salary if job else '' }}">
+            </div>
+            
+            <div class="form-group">
+                <label>Job Description *</label>
+                <textarea name="description" required rows="6" placeholder="Describe the role, responsibilities, and what makes your company great...">{{ job.description if job else '' }}</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Requirements</label>
+                <textarea name="requirements" rows="4" placeholder="List required skills, experience, qualifications...">{{ job.requirements if job else '' }}</textarea>
+            </div>
+            
+            {% if edit_mode %}
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox" name="is_active" {% if job.is_active %}checked{% endif %}>
+                    Job is active and visible to candidates
+                </label>
+            </div>
+            {% endif %}
+            
+            <div class="form-actions">
+                <a href="{{ url_for('dashboard') }}" class="btn-outline">Cancel</a>
+                <button type="submit" class="btn-primary">{% if edit_mode %}Update Job{% else %}Post Job{% endif %}</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

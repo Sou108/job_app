@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - JobBoard{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Create account</h1>
+        <p class="auth-subtitle">Join thousands finding their next opportunity</p>
+        
+        <form method="POST" class="auth-form" id="registerForm">
+            <div class="form-group">
+                <label>I am a...</label>
+                <div class="role-selector">
+                    <label class="role-option">
+                        <input type="radio" name="role" value="candidate" checked>
+                        <div>
+                            <strong>Job Seeker</strong>
+                            <span>Looking for work</span>
+                        </div>
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="role" value="employer">
+                        <div>
+                            <strong>Employer</strong>
+                            <span>Hiring talent</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="name" required placeholder="Alex Rivera">
+            </div>
+            
+            <div class="form-group" id="companyField" style="display:none;">
+                <label>Company Name</label>
+                <input type="text" name="company_name" placeholder="Acme Inc">
+            </div>
+            
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" required placeholder="you@example.com">
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required placeholder="••••••••" minlength="6">
+            </div>
+            
+            <button type="submit" class="btn-primary btn-full">Create Account</button>
+        </form>
+        
+        <div class="auth-footer">
+            <p>Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+document.querySelectorAll('input[name="role"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        document.getElementById('companyField').style.display = 
+            this.value === 'employer' ? 'block' : 'none';
+    });
+});
+</script>
+{% endblock %}

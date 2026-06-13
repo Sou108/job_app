@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1>Find your dream job</h1>
+        <p>Search from {{ jobs|length }}+ opportunities</p>
+        
+        <form class="search-form" method="GET" action="{{ url_for('index') }}">
+            <div class="search-inputs">
+                <input type="text" name="q" placeholder="Job title, keywords, or company" value="{{ query }}" class="search-input">
+                <input type="text" name="location" placeholder="City or remote" value="{{ location }}" class="search-input">
+                <select name="type" class="search-select">
+                    <option value="">All types</option>
+                    <option value="Full-time" {% if job_type == 'Full-time' %}selected{% endif %}>Full-time</option>
+                    <option value="Part-time" {% if job_type == 'Part-time' %}selected{% endif %}>Part-time</option>
+                    <option value="Contract" {% if job_type == 'Contract' %}selected{% endif %}>Contract</option>
+                    <option value="Remote" {% if job_type == 'Remote' %}selected{% endif %}>Remote</option>
+                </select>
+                <button type="submit" class="btn-search">Search</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="jobs-section">
+    <div class="container">
+        <div class="jobs-header">
+            <h2>{% if query or location %}Search Results{% else %}Latest Jobs{% endif %}</h2>
+            <span class="job-count">{{ jobs|length }} jobs</span>
+        </div>
+        
+        <div class="jobs-list">
+            {% for job in jobs %}
+            <article class="job-card">
+                <div class="job-main">
+                    <h3><a href="{{ url_for('job_detail', job_id=job.id) }}">{{ job.title }}</a></h3>
+                    <div class="job-meta">
+                        <span class="company">{{ job.company }}</span>
+                        <span class="dot">•</span>
+                        <span class="location">{{ job.location }}</span>
+                        <span class="dot">•</span>
+                        <span class="type">{{ job.job_type }}</span>
+                    </div>
+                    <p class="job-snippet">{{ job.description[:150] }}...</p>
+                    <div class="job-tags">
+                        {% if job.salary %}<span class="tag salary">{{ job.salary }}</span>{% endif %}
+                        <span class="tag time">{{ job.created_at.strftime('%d %b') }}</span>
+                    </div>
+                </div>
+                <div class="job-action">
+                    <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn-outline">View</a>
+                </div>
+            </article>
+            {% else %}
+            <div class="empty-state">
+                <h3>No jobs found</h3>
+                <p>Try adjusting your search criteria</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

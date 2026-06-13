@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}My Applications - JobBoard{% endblock %}
+
+{% block content %}
+<div class="container dashboard">
+    <div class="dashboard-header">
+        <div>
+            <h1>My Applications</h1>
+            <p>Track your job applications</p>
+        </div>
+        <a href="{{ url_for('index') }}" class="btn-primary">Find Jobs</a>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">{{ applications|length }}</div>
+            <div class="stat-label">Total Applied</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ applications|selectattr('status', 'equalto', 'pending')|list|length }}</div>
+            <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ applications|selectattr('status', 'equalto', 'accepted')|list|length }}</div>
+            <div class="stat-label">Accepted</div>
+        </div>
+    </div>
+    
+    <div class="dashboard-section">
+        <h2>Application History</h2>
+        
+        {% if applications %}
+        <div class="applications-list">
+            {% for app in applications %}
+            <div class="application-card">
+                <div class="app-main">
+                    <h3><a href="{{ url_for('job_detail', job_id=app.job.id) }}">{{ app.job.title }}</a></h3>
+                    <div class="app-meta">
+                        <span>{{ app.job.company }}</span>
+                        <span class="dot">•</span>
+                        <span>{{ app.job.location }}</span>
+                        <span class="dot">•</span>
+                        <span>Applied {{ app.applied_at.strftime('%b %d, %Y') }}</span>
+                    </div>
+                </div>
+                <div class="app-status">
+                    <span class="status status-{{ app.status }}">{{ app.status|title }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3>No applications yet</h3>
+            <p>Start applying to jobs to track them here</p>
+            <a href="{{ url_for('index') }}" class="btn-primary">Browse Jobs</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
